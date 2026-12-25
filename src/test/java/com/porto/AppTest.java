@@ -29,6 +29,12 @@ public class AppTest
      * Rigourous Test :-)
      */
     public void testApp() {
-        assertTrue(true);
+        try {
+            java.sql.Driver driver = (java.sql.Driver) Class.forName("org.postgresql.Driver").getDeclaredConstructor().newInstance();
+            assertTrue(driver.acceptsURL("jdbc:postgresql://127.0.0.1:5432/audit_dummy"));
+            assertFalse(driver.acceptsURL("jdbc:other://127.0.0.1/audit_dummy"));
+        } catch (Exception e) {
+            fail("Driver não carregou: " + e.getClass().getSimpleName());
+        }
     }
 }
